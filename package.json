@@ -1,0 +1,18 @@
+{
+  "name": "chhoti-paheli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Free puzzles for children aged 5 and over, with no ads",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js",
+    "phone": "node serve.js --phone",
+    "levels": "node tools/make-levels.js",
+    "stamp": "node tools/stamp.js",
+    "test": "node --test test/levels.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
