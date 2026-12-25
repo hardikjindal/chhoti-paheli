@@ -238,6 +238,12 @@ dialog a { padding: 12px 20px; }
 
 /* A small phone: the picture and the first level explain the game. */
 @media (max-height: 600px) and (orientation: portrait) {
+  .home, .home nav { gap: 10px; }
+  .card { gap: 3px; }
+  .card svg { max-height: 9dvh; }
+  .card strong { font-size: .88rem; }
+  .home h1 { font-size: 1.5rem; }
+  .home header p { font-size: .75rem; }
   .play p { position: absolute; clip-path: inset(50%); }
   .play .board { --size: min(100vw - 48px, 100dvh - 230px); }
   .table { --size: min(100vw - 40px, 100dvh - 324px); }

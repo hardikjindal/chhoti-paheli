@@ -328,7 +328,7 @@ test('reduced motion still plays to the end', async ({ page }) => {
 });
 
 for (const [width, height] of [[320, 568], [360, 640], [412, 915], [667, 375], [800, 1280], [1366, 768]]) {
-  test(`everything fits at ${width}x${height}`, async ({ page }) => {
+  for (const wide of [false, true]) test(`everything fits at ${width}x${height}${wide ? ' in a wide font' : ''}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const hash of ['', '#bottles', ...['bottles', 'driveout', 'freecar', 'maze', 'sudoku'].flatMap((g) => [`#${g}/1`, `#${g}/60`])]) {
       await page.goto(`/${hash}`);
@@ -336,6 +336,8 @@ for (const [width, height] of [[320, 568], [360, 640], [412, 915], [667, 375], [
       const [id, n] = hash.slice(1).split('/');
       await expect(page.locator('main')).toHaveClass(id ? `${n ? 'play' : 'list'} ${id}` : 'home');
       if (n) await expect(page.locator('h1')).toContainText(` ${n}`);
+      // Phones have different fonts, so there must be room for a wide one.
+      if (wide) await page.evaluate(() => { document.documentElement.style.fontFamily = 'Verdana, "DejaVu Sans"'; });
       const size = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, h: document.documentElement.scrollHeight, lot: document.querySelector('.lot')?.getBoundingClientRect().toJSON(), foot: document.querySelector('footer')?.getBoundingClientRect().toJSON() }));
       expect(size.w, `${hash} width`).toBeLessThanOrEqual(width);
       if (hash.includes('/') || (!hash && height > width)) expect(size.h, `${hash} height`).toBeLessThanOrEqual(height);

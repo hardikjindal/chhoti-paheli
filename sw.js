@@ -1,6 +1,6 @@
 // Keeps a copy of the whole app, so it opens without the internet after the first visit.
 // VERSION changes with the files. Run "npm run stamp" after any change; a test checks it.
-const VERSION = '71abe33e5470';
+const VERSION = 'f9cf3d6af34e';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'art.js', 'text.js', 'levels.js', 'sound.js',
   'levels/bottles.js', 'levels/driveout.js', 'levels/freecar.js', 'levels/maze.js', 'levels/sudoku.js',
   'games/solve.js', 'games/bottles.js', 'games/driveout.js', 'games/freecar.js', 'games/maze.js', 'games/sudoku.js',
